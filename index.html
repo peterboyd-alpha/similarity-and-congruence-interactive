@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congruent and similar shapes | Geometry Field Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="3,20 3,6 15,20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="10,20 10,12 21,20" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+        </svg>
+        <span>Geometry Field Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#decision-guide">Decision guide</a>
+        <a href="#shape-examples">Shape examples</a>
+        <a href="#transformations">Transformations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Opening: Direct into live interactive content -->
+    <section class="workbench-section" id="decision-guide" aria-labelledby="page-title">
+      <div class="container">
+        <div class="page-intro">
+          <h1 id="page-title">Congruent and similar shapes</h1>
+          <p class="intro-copy">Ask two quick questions about shape and size, then test live triangle transformations to see how congruence and similarity work.</p>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- Left Column: Interactive Flowchart -->
+          <div class="flowchart-panel" aria-labelledby="flowchart-heading">
+            <div class="panel-header">
+              <h2 id="flowchart-heading">A way to remember the relationship</h2>
+              <p>Imagine asking yourself these questions whenever you compare two shapes. Select any step or outcome to trace the path.</p>
+            </div>
+
+            <div class="flowchart-diagram" role="group" aria-label="Decision flowchart for comparing two shapes">
+              <!-- Q1 -->
+              <div class="flow-row flow-row-center">
+                <div class="flow-node flow-question is-active" id="node-q1">
+                  Do they have exactly the same shape?
+                </div>
+              </div>
+
+              <!-- Branch connectors Q1 -> Similar / Not similar -->
+              <div class="flow-branches flow-branches-top" aria-hidden="true">
+                <svg viewBox="0 0 420 52" preserveAspectRatio="none" class="branch-svg">
+                  <path d="M210,0 L210,18" class="branch-line" id="line-q1-stem"/>
+                  <path d="M210,18 L108,18 L108,52" class="branch-line" id="line-q1-yes"/>
+                  <path d="M210,18 L312,18 L312,52" class="branch-line" id="line-q1-no"/>
+                </svg>
+                <span class="branch-label branch-yes" id="label-q1-yes">Yes</span>
+                <span class="branch-label branch-no" id="label-q1-no">No</span>
+              </div>
+
+              <!-- Row 2: Similar & Not similar -->
+              <div class="flow-row flow-row-split">
+                <button type="button" class="flow-node flow-mid" id="node-similar" data-select-outcome="similar">
+                  <span class="node-title">Similar</span>
+                </button>
+                <button type="button" class="flow-node flow-outcome flow-outcome-neither" id="node-neither" data-select-outcome="neither">
+                  <span class="node-title">Not similar</span>
+                  <span class="node-sub">and non-congruent</span>
+                </button>
+              </div>
+
+              <!-- Connector Similar -> Q2 -->
+              <div class="flow-stem" aria-hidden="true">
+                <svg viewBox="0 0 420 26" preserveAspectRatio="none" class="stem-svg">
+                  <path d="M108,0 L108,26" class="branch-line" id="line-similar-q2"/>
+                </svg>
+              </div>
+
+              <!-- Q2 -->
+              <div class="flow-row flow-row-left">
+                <div class="flow-node flow-question" id="node-q2">
+                  Are they also the same size?
+                </div>
+              </div>
+
+              <!-- Branch connectors Q2 -> Congruent / Non-congruent -->
+              <div class="flow-branches flow-branches-bottom" aria-hidden="true">
+                <svg viewBox="0 0 420 52" preserveAspectRatio="none" class="branch-svg">
+                  <path d="M108,0 L108,18" class="branch-line" id="line-q2-stem"/>
+                  <path d="M108,18 L108,52" class="branch-line" id="line-q2-yes"/>
+                  <path d="M108,18 L312,18 L312,52" class="branch-line" id="line-q2-no"/>
+                </svg>
+                <span class="branch-label branch-yes" id="label-q2-yes">Yes</span>
+                <span class="branch-label branch-no" id="label-q2-no">No</span>
+              </div>
+
+              <!-- Row 4: Congruent & Non-congruent -->
+              <div class="flow-row flow-row-split">
+                <button type="button" class="flow-node flow-outcome flow-outcome-congruent" id="node-congruent" data-select-outcome="congruent">
+                  <span class="node-title">Congruent</span>
+                  <span class="node-sub">and similar</span>
+                </button>
+                <button type="button" class="flow-node flow-outcome flow-outcome-similar" id="node-similar-only" data-select-outcome="similar">
+                  <span class="node-title">Non-congruent</span>
+                  <span class="node-sub">but similar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Interactive Geometry Workbench -->
+          <div class="studio-panel" aria-labelledby="studio-heading">
+            <div class="studio-top">
+              <div class="studio-title-row">
+                <h2 id="studio-heading">Interactive shape tester</h2>
+                <button type="button" class="reset-link" id="reset-studio">Reset</button>
+              </div>
+
+              <div class="segmented-control" role="tablist" aria-label="Shape comparison presets">
+                <button type="button" role="tab" aria-selected="true" class="segment is-selected" data-preset="congruent">Congruent</button>
+                <button type="button" role="tab" aria-selected="false" class="segment" data-preset="similar">Similar only</button>
+                <button type="button" role="tab" aria-selected="false" class="segment" data-preset="neither">Neither</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage" id="studio-stage">
+              <svg id="studio-svg" viewBox="0 0 560 270" role="img" aria-label="Interactive comparison of original and transformed right triangles">
+                <defs>
+                  <pattern id="draft-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(15, 23, 42, 0.055)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="560" height="270" fill="url(#draft-grid)"/>
+
+                <!-- Divider between original and transformed -->
+                <line x1="214" y1="20" x2="214" y2="250" stroke="rgba(15, 23, 42, 0.12)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Original 3x4 Right Triangle (1 cm = 24px -> 72px tall, 96px wide) -->
+                <g id="original-group">
+                  <text x="108" y="34" text-anchor="middle" class="svg-caption">Original triangle</text>
+                  <polygon id="orig-poly" points="64,196 160,196 64,124" class="tri-original"/>
+                  <!-- Right angle mark -->
+                  <path d="M 64,184 L 76,184 L 76,196" fill="none" class="right-angle-mark"/>
+                  <!-- Dimensions -->
+                  <text x="50" y="164" text-anchor="end" class="svg-dim">3 cm</text>
+                  <text x="112" y="217" text-anchor="middle" class="svg-dim">4 cm</text>
+                  <text x="122" y="152" text-anchor="start" class="svg-dim-muted">5 cm</text>
+                </g>
+
+                <!-- Transformed Triangle (dynamically updated by JS) -->
+                <g id="transformed-group">
+                  <text x="388" y="34" text-anchor="middle" class="svg-caption" id="trans-caption">Rotated 90°</text>
+                  <polygon id="trans-poly" points="" class="tri-transformed"/>
+                  <path id="trans-right-angle" d="" fill="none" class="right-angle-mark"/>
+                  <text id="trans-dim-a" x="0" y="0" text-anchor="middle" class="svg-dim"></text>
+                  <text id="trans-dim-b" x="0" y="0" text-anchor="middle" class="svg-dim"></text>
+                  <text id="trans-angle-readout" x="388" y="254" text-anchor="middle" class="svg-dim-muted"></text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Live verdict bar -->
+            <div class="verdict-bar" id="verdict-bar" aria-live="polite">
+              <div class="verdict-outcome">
+                <strong id="verdict-title">Congruent and similar</strong>
+                <span id="verdict-desc">The triangle has been rotated, but its shape and size have not changed.</span>
+              </div>
+              <div class="verdict-checks">
+                <span class="check-item is-yes" id="check-shape">Same shape: Yes</span>
+                <span class="check-item is-yes" id="check-size">Same size: Yes</span>
+              </div>
+            </div>
+
+            <!-- Live Sliders & Flip Control -->
+            <div class="studio-controls">
+              <div class="control-row">
+                <label for="ctrl-rotate">
+                  <span>Turn (rotation)</span>
+                  <output id="out-rotate" for="ctrl-rotate">90°</output>
+                </label>
+                <input type="range" id="ctrl-rotate" min="0" max="360" step="15" value="90">
+              </div>
+
+              <div class="control-row">
+                <label for="ctrl-scale">
+                  <span>Enlarge or shrink (scale)</span>
+                  <output id="out-scale" for="ctrl-scale">1.0x</output>
+                </label>
+                <input type="range" id="ctrl-scale" min="0.5" max="2" step="0.25" value="1">
+              </div>
+
+              <div class="control-row">
+                <label for="ctrl-stretch">
+                  <span>Horizontal stretch</span>
+                  <output id="out-stretch" for="ctrl-stretch">1.0x</output>
+                </label>
+                <input type="range" id="ctrl-stretch" min="1" max="1.75" step="0.25" value="1">
+              </div>
+
+              <div class="control-row control-toggle-row">
+                <label class="switch-label" for="ctrl-flip">
+                  <input type="checkbox" id="ctrl-flip">
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>Flip (reflect horizontally)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Examples with shapes -->
+    <section class="examples-section" id="shape-examples" aria-labelledby="examples-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="examples-heading">Examples with shapes</h2>
+          <p>Each comparison begins with the same 3 cm by 4 cm right triangle. Watch how rotation, dilation, and stretching change or preserve its geometry.</p>
+        </div>
+
+        <div class="examples-list">
+          <!-- Example 1 -->
+          <article class="example-item example-congruent" data-example="congruent">
+            <div class="example-visual">
+              <svg viewBox="0 0 360 156" class="example-svg" id="ex-svg-1" role="img" aria-label="A 3 cm by 4 cm right triangle rotated to a 4 cm by 3 cm right triangle">
+                <!-- Original 3x4 -->
+                <polygon points="48,120 128,120 48,60" class="ex-tri-green"/>
+                <path d="M48,110 L58,110 L58,120" fill="none" class="ex-angle-green"/>
+                <text x="38" y="95" text-anchor="end" class="svg-dim">3 cm</text>
+                <text x="88" y="140" text-anchor="middle" class="svg-dim">4 cm</text>
+
+                <!-- Motion cue arrow -->
+                <path d="M144,86 Q164,68 184,86" fill="none" class="ex-arrow"/>
+                <polyline points="178,80 185,87 176,90" fill="none" class="ex-arrow"/>
+
+                <!-- Rotated 90 deg clockwise: vertical 4 cm (80px), top horizontal 3 cm (60px) -->
+                <g class="ex-animated-group" id="ex-anim-1">
+                  <polygon points="256,44 316,44 256,124" class="ex-tri-green"/>
+                  <path d="M256,54 L266,54 L266,44" fill="none" class="ex-angle-green"/>
+                  <text x="286" y="34" text-anchor="middle" class="svg-dim">3 cm</text>
+                  <text x="244" y="88" text-anchor="end" class="svg-dim">4 cm</text>
+                </g>
+              </svg>
+            </div>
+            <div class="example-content">
+              <div class="example-title-bar">
+                <h3>1. Congruent and similar</h3>
+                <button type="button" class="try-link" data-load-preset="congruent">Load in tester</button>
+              </div>
+              <dl class="check-pair">
+                <div>
+                  <dt>Same shape</dt>
+                  <dd class="status-yes">Yes</dd>
+                </div>
+                <div>
+                  <dt>Same size</dt>
+                  <dd class="status-yes">Yes</dd>
+                </div>
+              </dl>
+              <p>The triangle has been rotated, but its shape and size have not changed.</p>
+            </div>
+          </article>
+
+          <!-- Example 2 -->
+          <article class="example-item example-similar" data-example="similar">
+            <div class="example-visual">
+              <svg viewBox="0 0 360 156" class="example-svg" id="ex-svg-2" role="img" aria-label="A 3 cm by 4 cm right triangle enlarged by a scale factor of 2 to 6 cm by 8 cm">
+                <!-- Original 3x4 (1 cm = 14px -> 42px x 56px) -->
+                <polygon points="44,128 100,128 44,86" class="ex-tri-blue"/>
+                <path d="M44,120 L52,120 L52,128" fill="none" class="ex-angle-blue"/>
+                <text x="36" y="111" text-anchor="end" class="svg-dim">3 cm</text>
+                <text x="72" y="146" text-anchor="middle" class="svg-dim">4 cm</text>
+
+                <!-- Motion cue arrow -->
+                <line x1="118" y1="96" x2="148" y2="96" class="ex-arrow"/>
+                <polyline points="141,90 149,96 141,102" fill="none" class="ex-arrow"/>
+
+                <!-- Enlarged 6x8 (84px x 112px) -->
+                <g class="ex-animated-group" id="ex-anim-2">
+                  <polygon points="218,128 330,128 218,44" class="ex-tri-blue"/>
+                  <path d="M218,118 L228,118 L228,128" fill="none" class="ex-angle-blue"/>
+                  <text x="206" y="90" text-anchor="end" class="svg-dim">6 cm</text>
+                  <text x="274" y="146" text-anchor="middle" class="svg-dim">8 cm</text>
+                </g>
+              </svg>
+            </div>
+            <div class="example-content">
+              <div class="example-title-bar">
+                <h3>2. Similar but not congruent</h3>
+                <button type="button" class="try-link" data-load-preset="similar">Load in tester</button>
+              </div>
+              <dl class="check-pair">
+                <div>
+                  <dt>Same shape</dt>
+                  <dd class="status-yes">Yes</dd>
+                </div>
+                <div>
+                  <dt>Same size</dt>
+                  <dd class="status-no">No</dd>
+                </div>
+              </dl>
+              <p>The triangle has been enlarged by a scale factor of 2. Its proportions remain the same.</p>
+            </div>
+          </article>
+
+          <!-- Example 3 -->
+          <article class="example-item example-neither" data-example="neither">
+            <div class="example-visual">
+              <svg viewBox="0 0 360 156" class="example-svg" id="ex-svg-3" role="img" aria-label="A 3 cm by 4 cm right triangle stretched horizontally to 3 cm by 6 cm">
+                <!-- Original 3x4 (1 cm = 18px -> 54px x 72px) -->
+                <polygon points="44,124 116,124 44,70" class="ex-tri-amber"/>
+                <path d="M44,114 L54,114 L54,124" fill="none" class="ex-angle-amber"/>
+                <text x="35" y="101" text-anchor="end" class="svg-dim">3 cm</text>
+                <text x="80" y="143" text-anchor="middle" class="svg-dim">4 cm</text>
+
+                <!-- Motion cue arrow -->
+                <line x1="132" y1="98" x2="160" y2="98" class="ex-arrow"/>
+                <polyline points="153,92 161,98 153,104" fill="none" class="ex-arrow"/>
+
+                <!-- Stretched 3x6 (54px x 108px) -->
+                <g class="ex-animated-group" id="ex-anim-3">
+                  <polygon points="228,124 336,124 228,70" class="ex-tri-amber"/>
+                  <path d="M228,114 L238,114 L238,124" fill="none" class="ex-angle-amber"/>
+                  <text x="216" y="101" text-anchor="end" class="svg-dim">3 cm</text>
+                  <text x="282" y="143" text-anchor="middle" class="svg-dim">6 cm</text>
+                </g>
+              </svg>
+            </div>
+            <div class="example-content">
+              <div class="example-title-bar">
+                <h3>3. Neither similar nor congruent</h3>
+                <button type="button" class="try-link" data-load-preset="neither">Load in tester</button>
+              </div>
+              <dl class="check-pair">
+                <div>
+                  <dt>Same shape</dt>
+                  <dd class="status-no">No</dd>
+                </div>
+                <div>
+                  <dt>Same size</dt>
+                  <dd class="status-no">No</dd>
+                </div>
+              </dl>
+              <p>The triangle has been stretched horizontally. Its proportions and some of its angles have changed.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Transformations & Core Takeaway -->
+    <section class="transformations-section" id="transformations" aria-labelledby="transformations-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="transformations-heading">Transformations and the relationship between shapes</h2>
+          <p>Select any row in the table to preview how that movement affects size, angles, congruence, and similarity.</p>
+        </div>
+
+        <div class="transform-layout">
+          <!-- Interactive Matrix Table -->
+          <div class="table-wrap">
+            <table class="transform-table">
+              <thead>
+                <tr>
+                  <th scope="col">Transformation</th>
+                  <th scope="col">Congruent?</th>
+                  <th scope="col">Similar?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="transform-row is-active" tabindex="0" data-transform="slide" aria-selected="true">
+                  <td>Slide (translation)</td>
+                  <td class="cell-yes">Yes</td>
+                  <td class="cell-yes">Yes</td>
+                </tr>
+                <tr class="transform-row" tabindex="0" data-transform="flip" aria-selected="false">
+                  <td>Flip (reflection)</td>
+                  <td class="cell-yes">Yes</td>
+                  <td class="cell-yes">Yes</td>
+                </tr>
+                <tr class="transform-row" tabindex="0" data-transform="turn" aria-selected="false">
+                  <td>Turn (rotation)</td>
+                  <td class="cell-yes">Yes</td>
+                  <td class="cell-yes">Yes</td>
+                </tr>
+                <tr class="transform-row" tabindex="0" data-transform="dilate" aria-selected="false">
+                  <td>Enlarge or shrink (dilation)</td>
+                  <td class="cell-no">No</td>
+                  <td class="cell-yes">Yes</td>
+                </tr>
+                <tr class="transform-row" tabindex="0" data-transform="stretch" aria-selected="false">
+                  <td>Stretch in one direction</td>
+                  <td class="cell-no">No</td>
+                  <td class="cell-no">No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Live Transformation Preview Stage -->
+          <div class="transform-preview">
+            <div class="preview-canvas">
+              <svg id="transform-svg" viewBox="0 0 380 200" role="img" aria-label="Animated preview of the selected geometric transformation">
+                <defs>
+                  <pattern id="preview-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(15, 23, 42, 0.05)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="380" height="200" fill="url(#preview-grid)"/>
+                <!-- Mirror line for flip -->
+                <line id="preview-mirror" x1="190" y1="24" x2="190" y2="176" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="5 4" opacity="0"/>
+                <!-- Ghost original -->
+                <polygon id="preview-ghost" points="72,146 152,146 72,86" class="tri-ghost"/>
+                <!-- Active transformed shape -->
+                <polygon id="preview-active" points="196,146 276,146 196,86" class="tri-preview-congruent"/>
+              </svg>
+            </div>
+            <div class="preview-caption" aria-live="polite">
+              <h3 id="preview-title">Slide (translation)</h3>
+              <p id="preview-note">Every point shifts the same distance in the same direction. Both shape and size stay identical.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Takeaway Band with Nested Relationship Diagram -->
+        <aside class="takeaway-band" aria-labelledby="takeaway-heading">
+          <div class="takeaway-copy">
+            <h2 id="takeaway-heading">All congruent shapes are similar, but not all similar shapes are congruent.</h2>
+            <p>Congruent figures are a special case of similar figures with a scale factor of exactly 1. For triangles, matching angles guarantee similarity; matching side lengths are also needed for congruence.</p>
+          </div>
+          <div class="euler-diagram" aria-hidden="true">
+            <svg viewBox="0 0 320 176" class="euler-svg">
+              <!-- Outer universe -->
+              <rect x="4" y="4" width="312" height="168" rx="14" class="euler-outer" id="euler-neither"/>
+              <text x="20" y="28" class="euler-label-muted">All shape pairs</text>
+              <!-- Similar set -->
+              <ellipse cx="164" cy="100" rx="126" ry="60" class="euler-similar" id="euler-similar"/>
+              <text x="196" y="76" class="euler-label-blue">Similar</text>
+              <text x="196" y="96" class="euler-sub-blue">Same shape</text>
+              <!-- Congruent subset -->
+              <ellipse cx="114" cy="104" rx="64" ry="40" class="euler-congruent" id="euler-congruent"/>
+              <text x="114" y="99" text-anchor="middle" class="euler-label-green">Congruent</text>
+              <text x="114" y="118" text-anchor="middle" class="euler-sub-green">Same size too</text>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Geometry Field Guide: Congruence, similarity, and rigid transformations.</p>
+      <a href="#top" class="footer-top-link">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
